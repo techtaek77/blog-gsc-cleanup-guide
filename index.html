@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수동 패널티 0건인데 노출 -98%? AI 에이전트로 블로그 3개 서치콘솔 뜯고 1,645편 noindex 대수술한 실전 기록</title>
+  <meta name="description" content="2026년 12월 11일, TECHTAEK을 포함한 운영 중인 블로그 3곳의 색인율 붕괴(17~42%) 원인을 AI 에이전트와 Google Search Console·WP-CLI·Blogger API로 진단하고 하루 만에 사이트맵 90% 다이어트·1,645편 noindex 처리한 실측 기록입니다." />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #FFFDF7; --card: #FFFFFF; --ink: #1E2430; --muted: #5A6475; --border: #E6DFD1;
+      --accent: #E85D4A; --accent-soft: #FFF0ED; --teal: #0F9D9A; --teal-soft: #E9FBF9;
+      --amber: #D9822B; --amber-soft: #FFF6E8; --green: #169C63; --green-soft: #EAF9F2;
+      --blue: #2F6FED; --blue-soft: #EEF4FF;
+      --shadow: 0 10px 30px rgba(30, 36, 48, 0.06); --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; word-break: keep-all; overflow-wrap: anywhere;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.78; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px 96px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { padding: 5px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1.5px solid var(--border); background: var(--card); }
+    .badge.amber { background: var(--amber-soft); border-color: #F5D5A7; color: #9A5512; }
+    .badge.teal { background: var(--teal-soft); border-color: #AEEBE6; color: #0B6E6C; }
+    .badge.accent { background: var(--accent-soft); border-color: #F6C2B9; color: #B83322; }
+    h1 { font-size: clamp(26px, 4.2vw, 37px); line-height: 1.28; margin: 0 0 14px; letter-spacing: -0.025em; }
+    .subtitle { font-size: 17px; color: var(--muted); margin: 0 0 24px; }
+    .card { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 26px; box-shadow: var(--shadow); }
+    .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; background: var(--teal-soft); color: #0B6E6C; margin-bottom: 10px; }
+    .tag.accent { background: var(--accent-soft); color: #C0392B; }
+    .tag.amber { background: var(--amber-soft); color: #9A5512; }
+    .tag.blue { background: var(--blue-soft); color: #1E4FD6; }
+    .tag.green { background: var(--green-soft); color: #0D7A4B; }
+    h2 { font-size: clamp(21px, 3vw, 27px); line-height: 1.34; margin: 0 0 14px; letter-spacing: -0.02em; }
+    h3 { font-size: 18px; margin: 22px 0 8px; }
+    p { margin: 0 0 14px; } p:last-child { margin-bottom: 0; }
+    .tldr { background: linear-gradient(135deg, #E9FBF9 0%, #FFFDF7 100%); border: 1.5px solid #AEEBE6; border-radius: 18px; padding: 20px 22px; margin: 0 0 24px; }
+    .tldr-label { font-size: 12px; font-weight: 800; color: #0B6E6C; letter-spacing: 0.05em; margin-bottom: 6px; }
+    .tldr ul { margin: 6px 0 0; padding-left: 20px; } .tldr li { margin: 4px 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+    .kpi { background: #FAF7F0; border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; text-align: center; }
+    .kpi .val { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .kpi.bad .val { color: var(--accent); }
+    .kpi.good .val { color: var(--green); }
+    .kpi .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .comic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0 26px; }
+    .comic-grid figure { margin: 0; }
+    figure { margin: 18px 0 20px; border-radius: 18px; overflow: hidden; border: 1.5px solid var(--border); background: #FAF7F0; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 14px; border-top: 1px solid var(--border); }
+    .callout { background: #FAF7F0; border-left: 4px solid var(--amber); border-radius: 0 14px 14px 0; padding: 14px 18px; margin: 16px 0; font-size: 15px; }
+    .callout.teal { background: var(--teal-soft); border-left-color: var(--teal); }
+    .callout.accent { background: var(--accent-soft); border-left-color: var(--accent); }
+    .callout.green { background: var(--green-soft); border-left-color: var(--green); }
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #FAF7F0; font-weight: 800; }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.highlight td { background: var(--green-soft); font-weight: 700; }
+    code { background: #F4EFE4; padding: 2px 6px; border-radius: 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    pre { background: #1E2430; color: #F5F7FA; padding: 16px 18px; border-radius: 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; margin: 14px 0; }
+    pre code { background: transparent; padding: 0; color: inherit; }
+
+    /* Interactive Calculator */
+    .sim-box { background: #FAF7F0; border: 1.5px solid var(--border); border-radius: 18px; padding: 20px; margin: 16px 0; }
+    .sim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+    .sim-field label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .sim-field input[type="range"] { width: 100%; accent-color: var(--teal); }
+    .sim-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .sim-metric { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    .sim-metric .m-val { font-size: 21px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .sim-metric .m-lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .sim-advice { margin-top: 12px; padding: 12px 16px; border-radius: 12px; font-size: 14.5px; font-weight: 700; background: var(--blue-soft); border: 1.5px solid #C9D8FF; }
+
+    /* Checklist */
+    .check-list { list-style: none; padding: 0; margin: 14px 0; }
+    .check-list label { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 8px; cursor: pointer; background: #fff; transition: border-color 0.15s; }
+    .check-list label:hover { border-color: var(--teal); }
+    .check-list input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+    .verdict { border-radius: 14px; padding: 14px 18px; font-weight: 700; background: var(--blue-soft); border: 1.5px solid #C9D8FF; margin-top: 10px; }
+
+    /* Rule cards */
+    .rule-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+    .rule-item { background: #FAF7F0; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; }
+    .rule-item .r-no { display: inline-block; font-size: 12px; font-weight: 800; color: #0B6E6C; background: var(--teal-soft); padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .rule-item h3 { margin: 0 0 6px; font-size: 16px; }
+    .rule-item p { font-size: 14.5px; color: var(--muted); }
+
+    .timeline { list-style: none; margin: 16px 0 0; padding: 0; border-left: 3px solid var(--border); }
+    .timeline li { position: relative; padding: 0 0 16px 20px; }
+    .timeline li::before { content: ""; position: absolute; left: -9px; top: 7px; width: 15px; height: 15px; border-radius: 50%; background: var(--teal); border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--teal); }
+    .timeline li.future::before { background: var(--amber); box-shadow: 0 0 0 1.5px var(--amber); }
+    .timeline .when { font-weight: 800; font-size: 14px; color: var(--muted); }
+
+    footer { font-size: 13px; color: var(--muted); text-align: center; margin-top: 30px; }
+    @media (max-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .comic-grid, .sim-row, .sim-out, .rule-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="badge-row">
+    <span class="badge accent">실측 운영 로그</span>
+    <span class="badge teal">AI 에이전트 × SEO 대수술</span>
+    <span class="badge amber">2026-12-11</span>
+  </div>
+
+  <h1>수동 패널티 0건인데 노출 -98%? AI 에이전트로 블로그 3개 서치콘솔 뜯고 1,645편 noindex 대수술한 실전 기록</h1>
+  <p class="subtitle">요즘 클로드 듀엣·메타 뮤즈처럼 AI 비서한테 업무 맡기는 얘기가 많은데, 나는 오늘 AI 에이전트에게 내 블로그 3개 서치콘솔·WP-CLI·Blogger API를 쥐여주고 저품질 원인부터 수술까지 하루 만에 끝내봤다.</p>
+
+  <div class="tldr">
+    <div class="tldr-label">3줄 실측 요약</div>
+    <p>Search Console 수동 조치·보안 문제는 3개 블로그 모두 <b>0건</b>이었는데, 색인율이 <b>17%·21%·42%</b>까지 무너지고 노출이 최대 <b>-98%</b> 증발해 있었다. 원인은 오염된 사이트맵과 누적된 '노출 0' 죽은 글들이었다.</p>
+    <ul>
+      <li><b>사이트맵 다이어트</b>: TECHTAEK 2,781 → <b>310 URL (-88.9%)</b>, 다른 WP 블로그 2,036 → <b>190 URL (-90.7%)</b></li>
+      <li><b>죽은 글 격리</b>: 3개 블로그 총 <b>1,645편 noindex</b> + <b>151편 휴지통</b> + <b>301 리디렉션 16건</b></li>
+      <li><b>안전장치</b>: 과거 16개월 클릭이 1건이라도 있던 글 <b>114편은 자동 보존</b>, DB·테마 전체 백업 선행</li>
+    </ul>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi bad"><div class="val">17%</div><div class="lbl">수술 전 최저 색인율</div></div>
+    <div class="kpi bad"><div class="val">-98%</div><div class="lbl">Blogger 블로그 노출 급락</div></div>
+    <div class="kpi good"><div class="val">1,645편</div><div class="lbl">하루 일괄 noindex</div></div>
+    <div class="kpi good"><div class="val">-90%</div><div class="lbl">사이트맵 쓰레기 감축</div></div>
+  </div>
+
+  <figure style="max-width: 560px; margin: 20px auto 26px;">
+    <img src="./cut1-index-shock.jpg" alt="모니터에 노출 -98%, 색인율 17%, sitemap 2,781 경고가 뜬 것을 보고 멍하니 굳은 A 벨로키" />
+    <figcaption>수동 패널티는 0건인데 그래프는 바닥. 제일 무서운 '조용한 저품질' 상태였다.</figcaption>
+  </figure>
+
+  <!-- 1. 진단 -->
+  <section class="card">
+    <span class="tag accent">1. 팩트체크</span>
+    <h2>패널티는 0건인데 왜 노출이 증발했을까?</h2>
+    <p>요즘 "클로드 듀엣이 몇 시간마다 메일·슬랙 순찰을 돈다"는 소식을 보면서, 정작 TECHTAEK을 포함해 운영 중인 내 블로그 3곳의 최근 30일 애드센스를 열어봤다. 3곳 합쳐서 <b>$3.33</b>. 뭔가 단단히 고장 나 있었다.</p>
+    <p>AI 에이전트에게 Google Search Console 데이터와 사이트맵, 글 목록 시트를 통째로 뜯어보게 했다. 결과는 의외였다. 3곳 모두 <b>수동 조치(패널티) 0건, 보안 문제 0건, 애드센스 정책 위반 0건</b>이었다. 그런데도 색인율이 처참하게 무너져 있었다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>블로그</th><th>정점 월 (클릭/노출)</th><th>26-11 (클릭/노출)</th><th>작업 전 색인율</th><th>핵심 범인</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>B 블로그</b><br><small>Blogger</small></td>
+            <td class="num">13 / 4,054<br><small>(26-09)</small></td>
+            <td class="num"><b>0 / 65</b><br><small>12월 초 0/2</small></td>
+            <td class="num">42%<br><small>(598 / 미색인 817)</small></td>
+            <td>색인 598편 중 <b>470편이 노출 0</b> → 11월 알고리즘 신뢰 급락(-98%+)</td>
+          </tr>
+          <tr>
+            <td><b>TECHTAEK</b><br><small>WordPress</small></td>
+            <td class="num">309 / 5,768<br><small>(26-02)</small></td>
+            <td class="num"><b>34 / 998</b></td>
+            <td class="num"><b>17%</b><br><small>(554 / 미색인 2,623)</small></td>
+            <td>죽은 글 누적 + <code>wp-sitemap.xml</code> 태그/아카이브 오염(2,781 URL)</td>
+          </tr>
+          <tr>
+            <td><b>C 블로그</b><br><small>WordPress</small></td>
+            <td class="num">59 / 3,250<br><small>(26-05)</small></td>
+            <td class="num"><b>16 / 1,299</b></td>
+            <td class="num"><b>21%</b><br><small>(493 / 미색인 1,808)</small></td>
+            <td>죽은 글 누적 + <code>wp-sitemap.xml</code> 태그/아카이브 오염(2,036 URL)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout accent">
+      <b>핵심 원인 2줄 요약:</b> 워드프레스 기본 <code>wp-sitemap.xml</code>이 빈 태그·작성자 아카이브까지 수천 개씩 구글에 제출하고 있었고, 그 위에 노출 0인 패턴형·죽은 글이 수백 편 쌓이면서 구글 봇이 <b>"이 사이트는 10개 중 8개가 쓰레기네"</b>라고 판단해 버린 상태였다.
+    </div>
+  </section>
+
+  <!-- 2. 인터랙티브 진단기 -->
+  <section class="card">
+    <span class="tag blue">2. 직접 재보기</span>
+    <h2>내 블로그 색인 건강도 &amp; 다이어트 시뮬레이터</h2>
+    <p>내 블로그도 혹시 '조용한 저품질' 상태인지 서치콘솔 숫자 4개만 넣어 확인해 볼 수 있다. 슬라이더를 움직이면 색인율과 1차 정리 권장안이 바로 계산된다.</p>
+
+    <div class="sim-box">
+      <div class="sim-row">
+        <div class="sim-field">
+          <label><span>색인된 페이지 수</span><span id="v-idx">554</span></label>
+          <input type="range" id="s-idx" min="10" max="2000" step="10" value="554" />
+        </div>
+        <div class="sim-field">
+          <label><span>미색인 페이지 수</span><span id="v-non">2623</span></label>
+          <input type="range" id="s-non" min="0" max="4000" step="10" value="2623" />
+        </div>
+      </div>
+      <div class="sim-row">
+        <div class="sim-field">
+          <label><span>사이트맵 제출 URL 수</span><span id="v-map">2781</span></label>
+          <input type="range" id="s-map" min="10" max="4000" step="10" value="2781" />
+        </div>
+        <div class="sim-field">
+          <label><span>최근 6개월 노출 0인 글 비율 (%)</span><span id="v-zero">70%</span></label>
+          <input type="range" id="s-zero" min="0" max="95" step="5" value="70" />
+        </div>
+      </div>
+
+      <div class="sim-out">
+        <div class="sim-metric"><div class="m-val" id="o-rate">17.4%</div><div class="m-lbl">현재 색인율</div></div>
+        <div class="sim-metric"><div class="m-val" id="o-bloat">5.0배</div><div class="m-lbl">사이트맵 비대 지수</div></div>
+        <div class="sim-metric"><div class="m-val" id="o-grade">위험</div><div class="m-lbl">건강도 판정</div></div>
+      </div>
+      <div class="sim-advice" id="o-advice">계산 중...</div>
+    </div>
+  </section>
+
+  <!-- 3. 안전장치 -->
+  <section class="card">
+    <span class="tag teal">3. AI 에이전트 수술 규칙</span>
+    <h2>1,600편을 AI한테 한꺼번에 맡기기 전에 건 5가지 안전장치</h2>
+    <p>사람 손으로 1,645편을 클릭해서 <code>noindex</code> 걸고 301 리디렉션을 거는 건 현실적으로 불가능하다. 반대로 AI 에이전트에게 "알아서 다 지워줘"라고 던지면 살아있는 효자 글까지 날아간다. 그래서 실행 전 5가지 규칙을 못 박았다.</p>
+
+    <div class="rule-grid">
+      <div class="rule-item">
+        <span class="r-no">규칙 1</span>
+        <h3>백업 먼저, 완전 삭제(--force) 금지</h3>
+        <p>워드프레스 DB 2곳(<code>46MB</code>·<code>32MB</code>)과 Blogger 테마 XML·라벨을 먼저 통째로 백업했다. 삭제 대상도 30일 복구 가능한 휴지통 이동만 허용했다.</p>
+      </div>
+      <div class="rule-item">
+        <span class="r-no">규칙 2</span>
+        <h3>과거 16개월 클릭 &gt; 0 글은 무조건 보존</h3>
+        <p>정리 대상에 들어갔더라도 지난 16개월간 구글 검색 클릭이 <b>단 1건이라도 있던 글</b>은 자동으로 보류해 살려뒀다. 이 안전장치로 총 <b>114편</b>을 지켰다.</p>
+      </div>
+      <div class="rule-item">
+        <span class="r-no">규칙 3</span>
+        <h3>WordPress는 Rank Math + WP-CLI 일괄 처리</h3>
+        <p>임시 PHP 필터 대신 Rank Math의 사이트맵·리디렉션 모듈을 켜고, WP-CLI로 <code>rank_math_robots</code> 메타를 한 번에 써서 <code>noindex</code>와 사이트맵 제외가 동시에 반영되게 했다.</p>
+      </div>
+      <div class="rule-item">
+        <span class="r-no">규칙 4</span>
+        <h3>태그·카테고리·작성자 사이트맵 전면 OFF</h3>
+        <p><code>wp-sitemap.xml</code>을 내리고 글 본문만 담긴 <code>post-sitemap.xml</code>만 남겼다. 태그·작성자 아카이브는 아예 <code>noindex</code>로 닫았다.</p>
+      </div>
+    </div>
+
+    <div class="callout teal">
+      <b>Blogger(B 블로그)에서 겪은 뜻밖의 함정:</b> Blogger 테마(<code>b:templateVersion='1.0.0'</code>)는 조건문에 <code>in [...]</code> 배열이나 긴 <code>or</code> 체인을 쓰면 문법 에러가 난다. 그래서 URL당 단순 <code>&lt;b:if cond='data:blog.canonicalUrl == "..."'&gt;</code> 569줄로 생성해 적용했고, 1번째·285번째·569번째 글의 실제 HTML 응답에 <code>&lt;meta content='noindex, follow' name='robots'/&gt;</code>가 찍히는지 <code>curl</code>로 라이브 검증까지 끝냈다.
+    </div>
+  </section>
+
+  <!-- 4. 결과표 -->
+  <section class="card">
+    <span class="tag green">4. 수술 전후 실측 결과</span>
+    <h2>하루 만에 바뀐 3개 블로그의 숫자</h2>
+    <p>WP-CLI, Google Search Console API, Blogger API v3를 묶어 실행하고 샘플 URL마다 실제 HTTP 상태 코드(<code>301</code>, <code>404</code>)와 <code>robots</code> 메타 태그를 확인한 최종 결과다.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>블로그</th><th>사이트맵 변화 (전 → 후)</th><th>noindex</th><th>301 리디렉션</th><th>휴지통/초안</th><th>보존 (클릭&gt;0)</th></tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><b>TECHTAEK</b></td>
+            <td class="num">2,781 → <b>310 (-88.9%)</b></td>
+            <td class="num">581편</td>
+            <td class="num">1건</td>
+            <td class="num">37편</td>
+            <td class="num">84편</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>C 블로그 (WP)</b></td>
+            <td class="num">2,036 → <b>190 (-90.7%)</b></td>
+            <td class="num">495편</td>
+            <td class="num">10건</td>
+            <td class="num">109편</td>
+            <td class="num">25편</td>
+          </tr>
+          <tr class="highlight">
+            <td><b>B 블로그 (Blogger)</b></td>
+            <td class="num">Blogger 유지</td>
+            <td class="num">569편</td>
+            <td class="num">5건</td>
+            <td class="num">5편 초안</td>
+            <td class="num">5편 (+보호 2)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>작업이 끝나자마자 Search Console API로 기존 <code>wp-sitemap.xml</code>을 지우고 새 <code>sitemap_index.xml</code>을 제출했다. 이제 구글 봇이 들어와도 태그 2,000개 대신 살아있는 글 190~310개만 먼저 읽는다.</p>
+  </section>
+
+  <!-- 5. 자가진단 -->
+  <section class="card">
+    <span class="tag amber">5. 30초 자가진단</span>
+    <h2>내 블로그도 지금 대수술이 필요할까?</h2>
+    <p>아래 5개 중 해당되는 항목을 눌러보면 지금 당장 손봐야 할지 바로 나온다.</p>
+
+    <ul class="check-list" id="chk-list">
+      <li><label><input type="checkbox" /> <span>서치콘솔 '수동 조치'는 0건인데 최근 2~3개월 노출이 반토막 이하로 떨어졌다.</span></label></li>
+      <li><label><input type="checkbox" /> <span>'색인됨'보다 '색인되지 않음(크롤링됨·발견됨)' URL 숫자가 2배 이상 많다.</span></label></li>
+      <li><label><input type="checkbox" /> <span>워드프레스 기본 <code>wp-sitemap.xml</code>을 쓰고 있고, 태그·작성자 페이지가 그대로 열려 있다.</span></label></li>
+      <li><label><input type="checkbox" /> <span>최근 6개월 동안 검색 노출이 아예 0인 옛날 글·패턴형 글이 전체의 절반 이상이다.</span></label></li>
+      <li><label><input type="checkbox" /> <span>비슷한 키워드로 쓴 중복 글이 여러 편 흩어져 있다.</span></label></li>
+    </ul>
+    <div class="verdict" id="chk-verdict">항목을 체크하면 진단 결과가 여기에 표시됩니다.</div>
+  </section>
+
+  <!-- 6. 다음 계획 -->
+  <section class="card">
+    <span class="tag blue">6. 2주 뒤 검증 예고</span>
+    <h2>이 수술이 진짜 먹히는지 12월 25일에 다시 깐다</h2>
+    <p>SEO 정리는 당일 효과가 나지 않는다. 구글이 새 사이트맵과 <code>noindex</code> 태그를 다시 크롤링하고 사이트 전체 품질 점수를 재평가하는 데 보통 2~4주가 걸린다.</p>
+    <ul class="timeline">
+      <li><div class="when">2026-12-11 (오늘)</div>3개 블로그 총 1,645편 <code>noindex</code>, 151편 정리, 301 16건, 사이트맵 재제출 및 라이브 검증 완료.</li>
+      <li class="future"><div class="when">2026-12-25 (2주 뒤 1차 점검)</div>Search Console에서 "noindex 태그에 의해 제외됨" 증가 추이와 색인율 변화(17%·21%·42% → ?) 1차 공개.</li>
+      <li class="future"><div class="when">2027-01-08 (4주 뒤 최종 비교)</div>살려둔 유지 글들의 노출·클릭이 수술 전 3개월 대비 얼마나 회복됐는지 실제 숫자로 후속편 작성 예정.</li>
+    </ul>
+    <div class="callout green">
+      <b>솔직한 한 줄:</b> 죽은 글 1,645편을 쳐내는 건 꽤 아까웠지만, 구글 봇 앞에서 쓰레기 봉투를 치워주지 않으면 새로 쓰는 좋은 글도 같이 묻힌다. 2주 뒤 결과표가 어떻게 찍힐지 그대로 다시 공유하겠다.
+    </div>
+  </section>
+
+  <footer>
+    TECHTAEK 운영 실측 로그 · 2026-12-11 작성 · 기준 데이터: Google Search Console, WP-CLI, Blogger API v3 실측치
+  </footer>
+
+</div>
+
+<script>
+  // 1. Index Health Simulator
+  const sIdx = document.getElementById('s-idx');
+  const sNon = document.getElementById('s-non');
+  const sMap = document.getElementById('s-map');
+  const sZero = document.getElementById('s-zero');
+
+  function updateSim() {
+    const idx = +sIdx.value;
+    const non = +sNon.value;
+    const map = +sMap.value;
+    const zero = +sZero.value;
+
+    document.getElementById('v-idx').textContent = idx.toLocaleString();
+    document.getElementById('v-non').textContent = non.toLocaleString();
+    document.getElementById('v-map').textContent = map.toLocaleString();
+    document.getElementById('v-zero').textContent = zero + '%';
+
+    const total = idx + non;
+    const rate = total > 0 ? (idx / total) * 100 : 0;
+    const bloat = idx > 0 ? map / idx : 0;
+
+    document.getElementById('o-rate').textContent = rate.toFixed(1) + '%';
+    document.getElementById('o-bloat').textContent = bloat.toFixed(1) + '배';
+
+    const gradeEl = document.getElementById('o-grade');
+    const advEl = document.getElementById('o-advice');
+
+    if (rate < 30 || zero >= 65 || bloat >= 3.0) {
+      gradeEl.textContent = '위험 (대수술 권장)';
+      gradeEl.style.color = '#E85D4A';
+      advEl.textContent = '색인율 저하 또는 사이트맵 오염이 심각합니다. ① 태그·작성자 사이트맵 OFF ② 과거 클릭 0인 죽은 글 noindex 격리 ③ 중복 글 301 정리를 먼저 권장합니다.';
+      advEl.style.background = '#FFF0ED';
+      advEl.style.borderColor = '#F6C2B9';
+    } else if (rate < 55 || zero >= 40 || bloat >= 1.8) {
+      gradeEl.textContent = '주의 (가지치기)';
+      gradeEl.style.color = '#D9822B';
+      advEl.textContent = '미색인·노출 0 글이 쌓이기 시작한 단계입니다. 새 글 양산보다 노출 0 글 중 리라이팅할 글과 noindex할 글을 먼저 나누세요.';
+      advEl.style.background = '#FFF6E8';
+      advEl.style.borderColor = '#F5D5A7';
+    } else {
+      gradeEl.textContent = '양호';
+      gradeEl.style.color = '#169C63';
+      advEl.textContent = '색인 구조가 비교적 깨끗합니다. 대규모 noindex보다 기존 상위 노출 글의 제목·첫 답변 개선에 집중하는 편이 효율적입니다.';
+      advEl.style.background = '#EAF9F2';
+      advEl.style.borderColor = '#B5E8D0';
+    }
+  }
+  [sIdx, sNon, sMap, sZero].forEach(el => el.addEventListener('input', updateSim));
+  updateSim();
+
+  // 2. Self-check
+  const boxes = Array.from(document.querySelectorAll('#chk-list input[type="checkbox"]'));
+  const verdictEl = document.getElementById('chk-verdict');
+  function updateCheck() {
+    const n = boxes.filter(b => b.checked).length;
+    if (n === 0) {
+      verdictEl.textContent = '항목을 체크하면 진단 결과가 여기에 표시됩니다.';
+      verdictEl.style.background = '#EEF4FF';
+      verdictEl.style.borderColor = '#C9D8FF';
+    } else if (n <= 2) {
+      verdictEl.textContent = `${n}개 해당 — 부분 점검 단계. 사이트맵에 태그·아카이브가 섞여 있는지만 먼저 확인해 보세요.`;
+      verdictEl.style.background = '#FFF6E8';
+      verdictEl.style.borderColor = '#F5D5A7';
+    } else {
+      verdictEl.textContent = `${n}개 해당 — 조용한 저품질 신호가 강합니다. 새 글을 더 쓰기 전에 클릭 0 글 noindex와 사이트맵 다이어트부터 시작하세요.`;
+      verdictEl.style.background = '#FFF0ED';
+      verdictEl.style.borderColor = '#F6C2B9';
+    }
+  }
+  boxes.forEach(b => b.addEventListener('change', updateCheck));
+</script>
+</body>
+</html>
